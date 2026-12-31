@@ -166,13 +166,13 @@ W.data += -0.1 * W.grad
 '''
 
 #Gradient Descent
-for k in range(200):
+for k in range(400):
     #forward pass
     xenc = F.one_hot(xs, num_classes=27).float()
     logcounts = xenc @ W
     counts = logcounts.exp()
     probs = counts / counts.sum(1, keepdims=True)
-    loss = -probs[torch.arange(num), ys].log().mean()
+    loss = -probs[torch.arange(num), ys].log().mean() + 0.01*(W**2).mean() # Regularization constt works as model smoothening
     print(loss.item())
 
     #backward pass
